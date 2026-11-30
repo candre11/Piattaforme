@@ -2,9 +2,12 @@ package com.runmate.backend.controller;
 
 import com.runmate.backend.entity.RunClub;
 import com.runmate.backend.service.RunClubService;
+import com.runmate.backend.security.AuthorizationService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
 
@@ -13,9 +16,14 @@ import java.util.List;
 public class RunClubController {
 
     private final RunClubService runClubService;
+    private final AuthorizationService authorizationService;
 
-    public RunClubController(RunClubService runClubService) {
+    public RunClubController(
+            RunClubService runClubService,
+            AuthorizationService authorizationService) {
+
         this.runClubService = runClubService;
+        this.authorizationService = authorizationService;
     }
 
     @GetMapping
@@ -27,7 +35,10 @@ public class RunClubController {
     @ResponseStatus(HttpStatus.CREATED)
     public RunClub createClub(
             @RequestBody RunClub club,
-            @RequestParam Long ownerId) {
+            @RequestParam Long ownerId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        authorizationService.verifyRunner(jwt, ownerId);
 
         return runClubService.createClub(club, ownerId);
     }

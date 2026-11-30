@@ -2,9 +2,12 @@ package com.runmate.backend.controller;
 
 import com.runmate.backend.entity.RunResult;
 import com.runmate.backend.service.RunResultService;
+import com.runmate.backend.security.AuthorizationService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
 
@@ -13,9 +16,14 @@ import java.util.List;
 public class RunResultController {
 
     private final RunResultService service;
+    private final AuthorizationService authorizationService;
 
-    public RunResultController(RunResultService service) {
+    public RunResultController(
+            RunResultService service,
+            AuthorizationService authorizationService) {
+
         this.service = service;
+        this.authorizationService = authorizationService;
     }
 
     public record ResultRequest(
@@ -27,14 +35,11 @@ public class RunResultController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public RunResult createResult(
-            @RequestBody ResultRequest request) {
+            @RequestBody ResultRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
 
-        if (request.runnerId() == null) {
-            throw new org.springframework.web.server
-                .ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Runner ID is required");
-        }
+        authorizationService.verifyRunner(
+            jwt, request.runnerId());
 
         return service.createResult(
             request.runnerId(),

@@ -2,9 +2,12 @@ package com.runmate.backend.controller;
 
 import com.runmate.backend.entity.ClubMembership;
 import com.runmate.backend.service.ClubMembershipService;
+import com.runmate.backend.security.AuthorizationService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
 
@@ -13,18 +16,24 @@ import java.util.List;
 public class ClubMembershipController {
 
     private final ClubMembershipService membershipService;
+    private final AuthorizationService authorizationService;
 
     public ClubMembershipController(
-            ClubMembershipService membershipService) {
+            ClubMembershipService membershipService,
+            AuthorizationService authorizationService) {
 
         this.membershipService = membershipService;
+        this.authorizationService = authorizationService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ClubMembership joinClub(
             @RequestParam Long runnerId,
-            @RequestParam Long clubId) {
+            @RequestParam Long clubId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        authorizationService.verifyRunner(jwt, runnerId);
 
         return membershipService.joinClub(runnerId, clubId);
     }
@@ -33,7 +42,10 @@ public class ClubMembershipController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void leaveClub(
             @RequestParam Long runnerId,
-            @RequestParam Long clubId) {
+            @RequestParam Long clubId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        authorizationService.verifyRunner(jwt, runnerId);
 
         membershipService.leaveClub(runnerId, clubId);
     }
