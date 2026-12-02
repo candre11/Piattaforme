@@ -2,9 +2,12 @@ package com.runmate.backend.controller;
 
 import com.runmate.backend.entity.Participation;
 import com.runmate.backend.service.ParticipationService;
+import com.runmate.backend.security.AuthorizationService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.List;
 
@@ -13,18 +16,24 @@ import java.util.List;
 public class ParticipationController {
 
     private final ParticipationService participationService;
+    private final AuthorizationService authorizationService;
 
     public ParticipationController(
-            ParticipationService participationService) {
+            ParticipationService participationService,
+            AuthorizationService authorizationService) {
 
         this.participationService = participationService;
+        this.authorizationService = authorizationService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Participation joinEvent(
             @RequestParam Long runnerId,
-            @RequestParam Long eventId) {
+            @RequestParam Long eventId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        authorizationService.verifyRunner(jwt, runnerId);
 
         return participationService.joinEvent(runnerId, eventId);
     }
@@ -33,7 +42,10 @@ public class ParticipationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void leaveEvent(
             @RequestParam Long runnerId,
-            @RequestParam Long eventId) {
+            @RequestParam Long eventId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        authorizationService.verifyRunner(jwt, runnerId);
 
         participationService.leaveEvent(runnerId, eventId);
     }
