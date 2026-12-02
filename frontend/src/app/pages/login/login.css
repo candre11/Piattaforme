@@ -1,0 +1,138 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: radial-gradient(
+        ellipse at 80% 20%,
+        #202b08,
+        #0a0a0a 65%
+    );
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    margin-bottom: 40px;
+}
+
+.logo span,
+h1 span {
+    color: var(--primary);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 58px;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.auth-card p {
+    color: var(--text-secondary);
+    margin: 20px 0 35px;
+    line-height: 1.6;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+input {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    width: 100%;
+    background: var(--primary);
+    color: black;
+    border: none;
+    padding: 18px;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+button:hover:not(:disabled) {
+    background: white;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.register-link {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.register-link a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.error-message {
+    color: #ff7777;
+    background: #301515;
+    border: 1px solid #633333;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.bottom-text {
+    margin-top: 40px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+}

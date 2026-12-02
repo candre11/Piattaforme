@@ -1,1 +1,73 @@
-<p>login works!</p>
+<div class="auth-page">
+
+    <a class="logo" routerLink="/">
+        RUN<span>MATE.</span>
+    </a>
+
+    <div class="auth-card">
+
+        <div class="eyebrow">WELCOME BACK</div>
+
+        <h1>READY TO<br><span>RUN?</span></h1>
+
+        <p>Log in and get back on track.</p>
+
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+
+            <div class="form-group">
+                <label for="email">EMAIL</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    placeholder="Your email address"
+                    autocomplete="email"
+                    required
+                    email
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    [(ngModel)]="password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            @if (errorMessage) {
+                <div class="error-message" role="alert">
+                    {{ errorMessage }}
+                </div>
+            }
+
+            <button
+                type="submit"
+                [disabled]="loading || loginForm.invalid">
+
+                {{ loading ? 'LOGGING IN...' : 'LOG IN →' }}
+
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a routerLink="/register">Join RUNMATE</a>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        RUN TOGETHER. GO FURTHER.
+    </div>
+
+</div>

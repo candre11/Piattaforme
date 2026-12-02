@@ -1,1 +1,171 @@
-<p>register works!</p>
+<div class="auth-page">
+
+    <a class="logo" routerLink="/">
+        RUN<span>MATE.</span>
+    </a>
+
+    <div class="auth-card">
+
+        <div class="eyebrow">JOIN THE COMMUNITY</div>
+
+        <h1>YOUR RUN.<br><span>YOUR RULES.</span></h1>
+
+        <p>Create your runner profile and find your people.</p>
+
+        <form #registerForm="ngForm" (ngSubmit)="register()">
+
+            <div class="form-group">
+                <label for="name">FULL NAME</label>
+                <input
+                    id="name"
+                    name="name"
+                    [(ngModel)]="name"
+                    placeholder="Your full name"
+                    required
+                    maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="email">EMAIL</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    [(ngModel)]="email"
+                    placeholder="Your email address"
+                    required
+                    email>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        [(ngModel)]="password"
+                        placeholder="At least 8 characters"
+                        required
+                        minlength="8"
+                        maxlength="72">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">CONFIRM PASSWORD</label>
+                    <input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type="password"
+                        [(ngModel)]="confirmPassword"
+                        placeholder="Repeat password"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="city">CITY</label>
+                <input
+                    id="city"
+                    name="city"
+                    [(ngModel)]="city"
+                    placeholder="Your city"
+                    required
+                    maxlength="100">
+            </div>
+
+            <div class="runner-section">
+                YOUR RUNNER PROFILE
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="pace">AVERAGE PACE</label>
+
+                    <select
+                        id="pace"
+                        name="averagePace"
+                        [(ngModel)]="averagePace"
+                        required>
+
+                        <option [ngValue]="240">4:00 min/km</option>
+                        <option [ngValue]="270">4:30 min/km</option>
+                        <option [ngValue]="300">5:00 min/km</option>
+                        <option [ngValue]="330">5:30 min/km</option>
+                        <option [ngValue]="360">6:00 min/km</option>
+                        <option [ngValue]="390">6:30 min/km</option>
+                        <option [ngValue]="420">7:00 min/km</option>
+                        <option [ngValue]="450">7:30 min/km</option>
+                        <option [ngValue]="480">8:00 min/km</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="distance">PREFERRED DISTANCE</label>
+
+                    <select
+                        id="distance"
+                        name="preferredDistance"
+                        [(ngModel)]="preferredDistance"
+                        required>
+
+                        <option [ngValue]="3">3 km</option>
+                        <option [ngValue]="5">5 km</option>
+                        <option [ngValue]="10">10 km</option>
+                        <option [ngValue]="15">15 km</option>
+                        <option [ngValue]="21.1">Half marathon</option>
+                        <option [ngValue]="42.2">Marathon</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="level">EXPERIENCE LEVEL</label>
+
+                <select
+                    id="level"
+                    name="level"
+                    [(ngModel)]="level"
+                    required>
+
+                    <option value="BEGINNER">Beginner</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="ADVANCED">Advanced</option>
+
+                </select>
+            </div>
+
+            @if (errorMessage) {
+                <div class="error-message" role="alert">
+                    {{ errorMessage }}
+                </div>
+            }
+
+            <button
+                type="submit"
+                [disabled]="loading || registerForm.invalid">
+
+                {{ loading ? 'CREATING ACCOUNT...' : 'JOIN RUNMATE →' }}
+
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Already have an account?
+            <a routerLink="/login">Log in</a>
+        </div>
+
+    </div>
+
+    <div class="bottom-text">
+        RUN TOGETHER. GO FURTHER.
+    </div>
+
+</div>
