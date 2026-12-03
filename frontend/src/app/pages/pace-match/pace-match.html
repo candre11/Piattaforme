@@ -1,0 +1,145 @@
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="match-page">
+
+    <div class="eyebrow">FIND YOUR PEOPLE</div>
+
+    <h1>PACE<span> MATCH.</span></h1>
+
+    <p class="subtitle">
+        Discover runners who share your pace,
+        distance and running goals.
+    </p>
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Finding your running partners...
+        </p>
+
+    } @else if (errorMessage()) {
+
+        <p class="error-message">
+            {{ errorMessage() }}
+        </p>
+
+        <button class="refresh-button"
+                (click)="loadMatches()">
+            TRY AGAIN
+        </button>
+
+    } @else {
+
+        <div class="results-header">
+
+            <p>
+                {{ matches().length }} COMPATIBLE RUNNERS
+            </p>
+
+            <button class="refresh-button"
+                    (click)="loadMatches()">
+                REFRESH ↻
+            </button>
+
+        </div>
+
+        <div class="match-grid">
+
+            @for (runner of matches(); track runner.id) {
+
+                <article class="match-card">
+
+                    <div class="card-top">
+
+                        <div class="avatar">
+                            {{ getInitials(runner.name) }}
+                        </div>
+
+                        <div class="runner-info">
+
+                            <h2>{{ runner.name }}</h2>
+
+                            <p>{{ runner.city }}</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="compatibility">
+
+                        <span>MATCH SCORE</span>
+
+                        <strong>{{ runner.score }}%</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                             [style.width.%]="runner.score">
+                        </div>
+
+                    </div>
+
+                    <div class="match-label">
+                        {{ getMatchLabel(runner.score) }}
+                    </div>
+
+                    <div class="runner-stats">
+
+                        <div>
+
+                            <span>AVERAGE PACE</span>
+
+                            <h3>
+                                {{ formatPace(runner.averagePace) }}
+                            </h3>
+
+                            <p>min/km</p>
+
+                        </div>
+
+                        <div>
+
+                            <span>LOCATION</span>
+
+                            <h3 class="city">
+                                {{ runner.city }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                <div class="empty-state">
+
+                    <h2>NO MATCHES YET.</h2>
+
+                    <p>
+                        New runners will appear here
+                        when they match your profile.
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</main>
