@@ -5,6 +5,7 @@ import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { PaceMatch } from './pages/pace-match/pace-match';
+import { RunClubs } from './pages/run-clubs/run-clubs';
 
 
 import { authGuard } from './guards/auth.guard';
@@ -30,6 +31,11 @@ export const routes: Routes = [
     {
     path: 'pace-match',
     component: PaceMatch,
+    canActivate: [authGuard]
+    },
+    {
+    path: 'run-clubs',
+    component: RunClubs,
     canActivate: [authGuard]
     },
     {

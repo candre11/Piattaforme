@@ -1,0 +1,340 @@
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="clubs-page">
+
+    <div class="eyebrow">STRONGER TOGETHER</div>
+
+    <div class="page-title">
+
+        <div>
+            <h1>RUN <span>CLUBS.</span></h1>
+
+            <p class="subtitle">
+                Find your community. Run together.
+                Go further.
+            </p>
+        </div>
+
+        <button class="primary-button"
+                [disabled]="loading() || busy() || !runnerId"
+                (click)="showCreateForm.set(!showCreateForm())">
+
+            {{ showCreateForm() ? 'CANCEL' : '+ CREATE CLUB' }}
+
+        </button>
+
+    </div>
+
+    @if (errorMessage()) {
+
+        <div class="error-message" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+    }
+
+    @if (successMessage()) {
+
+        <div class="success-message" role="status">
+            {{ successMessage() }}
+        </div>
+
+    }
+
+    @if (showCreateForm()) {
+
+        <section class="create-form">
+
+            <div class="eyebrow">START SOMETHING NEW</div>
+
+            <h2>CREATE YOUR CLUB.</h2>
+
+            <form #clubForm="ngForm"
+                  (ngSubmit)="createClub()">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="clubName">CLUB NAME</label>
+
+                        <input
+                            id="clubName"
+                            name="clubName"
+                            [(ngModel)]="clubName"
+                            placeholder="Your run club name"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clubCity">CITY</label>
+
+                        <input
+                            id="clubCity"
+                            name="clubCity"
+                            [(ngModel)]="clubCity"
+                            placeholder="Your city"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">
+                        DESCRIPTION
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        [(ngModel)]="clubDescription"
+                        placeholder="Tell runners about your club..."
+                        rows="4"
+                        maxlength="1000">
+                    </textarea>
+
+                </div>
+
+                <button class="primary-button"
+                        type="submit"
+                        [disabled]="clubForm.invalid || busy()">
+
+                    {{ busy() ? 'PLEASE WAIT...' : 'CREATE CLUB →' }}
+
+                </button>
+
+            </form>
+
+        </section>
+
+    }
+
+    <div class="toolbar">
+
+        <div class="tabs">
+
+            <button
+                [class.active]="!onlyMyClubs()"
+                (click)="onlyMyClubs.set(false)">
+                ALL CLUBS
+            </button>
+
+            <button
+                [class.active]="onlyMyClubs()"
+                (click)="onlyMyClubs.set(true)">
+                MY CLUBS ({{ memberships().length }})
+            </button>
+
+        </div>
+
+        @if (!onlyMyClubs()) {
+
+            <form class="search-form"
+                  (ngSubmit)="search()">
+
+                <input
+                    name="searchCity"
+                    [(ngModel)]="searchCity"
+                    placeholder="Search by city">
+
+                <button class="outline-button"
+                        type="submit"
+                        [disabled]="loading() || busy()">
+                    SEARCH
+                </button>
+
+            </form>
+
+        }
+
+    </div>
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Loading run clubs...
+        </p>
+
+    } @else {
+
+        <p class="result-count">
+            {{ visibleClubs().length }} RUN CLUBS
+        </p>
+
+        <div class="clubs-grid">
+
+            @for (club of visibleClubs(); track club.id) {
+
+                <article class="club-card">
+
+                    <div class="card-top">
+
+                        <div class="club-icon">RC</div>
+
+                        @if (club.owner.id === runnerId) {
+
+                            <span class="member-badge">
+                                OWNER
+                            </span>
+
+                        } @else if (isMember(club.id)) {
+
+                            <span class="member-badge">
+                                MEMBER
+                            </span>
+
+                        }
+
+                    </div>
+
+                    <h2>{{ club.name }}</h2>
+
+                    <p class="location">
+                        {{ club.city }}
+                    </p>
+
+                    <p class="description">
+
+                        {{ club.description || 'Welcome to our running community.' }}
+
+                    </p>
+
+                    <div class="owner">
+
+                        FOUNDED BY
+                        <strong>{{ club.owner.name }}</strong>
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        @if (isMember(club.id)) {
+
+                            <button class="outline-button"
+                                    [disabled]="busy()"
+                                    (click)="leaveClub(club)">
+                                LEAVE CLUB
+                            </button>
+
+                        } @else {
+
+                            <button class="primary-button"
+                                    [disabled]="busy()"
+                                    (click)="joinClub(club)">
+                                JOIN CLUB
+                            </button>
+
+                        }
+
+                        <button class="outline-button"
+                                (click)="viewMembers(club)">
+                            MEMBERS
+                        </button>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                <div class="empty-state">
+
+                    <h2>NO CLUBS FOUND.</h2>
+
+                    <p>
+                        Discover another city or
+                        start your own running community.
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+    @if (selectedClub(); as club) {
+
+        <section class="members-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="eyebrow">THE COMMUNITY</div>
+
+                    <h2>{{ club.name }}</h2>
+
+                </div>
+
+                <button class="outline-button"
+                        (click)="selectedClub.set(null)">
+                    CLOSE ×
+                </button>
+
+            </div>
+
+            @if (membersLoading()) {
+
+                <p>Loading members...</p>
+
+            } @else if (membersError()) {
+
+                <p class="error-message">
+                    {{ membersError() }}
+                </p>
+
+            } @else {
+
+                <p class="result-count">
+                    {{ members().length }} MEMBERS
+                </p>
+
+                @for (membership of members(); track membership.id) {
+
+                    <div class="member-row">
+
+                        <div>
+                            <strong>
+                                {{ membership.runner.name }}
+                            </strong>
+
+                            <p>{{ membership.runner.city }}</p>
+                        </div>
+
+                        @if (membership.runner.id === club.owner.id) {
+
+                            <span class="member-badge">
+                                OWNER
+                            </span>
+
+                        }
+
+                    </div>
+
+                } @empty {
+
+                    <p>No members yet.</p>
+
+                }
+
+            }
+
+        </section>
+
+    }
+
+</main>
