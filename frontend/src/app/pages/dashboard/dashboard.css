@@ -1,0 +1,147 @@
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.logout-button {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.logout-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.dashboard {
+    padding: 60px 6%;
+    min-height: 90vh;
+}
+
+.eyebrow, .section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 6vw, 85px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 45px 0 65px;
+}
+
+.stat-card, .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+}
+
+.stat-card label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 46px;
+    margin: 20px 0 8px;
+}
+
+.stat-card .level,
+.stat-card .city {
+    font-size: clamp(18px, 2vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+.stat-card p, .feature-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.feature-card {
+    min-height: 180px;
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    border-color: var(--primary);
+}
+
+.feature-card span {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.feature-card h3 {
+    font-size: 24px;
+    margin: 25px 0 12px;
+}
+
+.error {
+    color: #ff7777;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        padding-top: 40px;
+    }
+}

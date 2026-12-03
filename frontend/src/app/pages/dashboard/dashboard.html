@@ -1,1 +1,103 @@
-<p>dashboard works!</p>
+<header class="dashboard-header">
+
+    <div class="logo">RUN<span>MATE.</span></div>
+
+    <button class="logout-button" (click)="logout()">
+        LOG OUT
+    </button>
+
+</header>
+
+<main class="dashboard">
+
+    @if (loading()) {
+
+        <p>Loading your profile...</p>
+
+    } @else if (errorMessage()) {
+
+        <p class="error">{{ errorMessage() }}</p>
+
+    } @else if (runner(); as profile) {
+
+        <div class="eyebrow">YOUR RUNNING JOURNEY</div>
+
+        <h1>LET'S RUN,<br><span>{{ profile.name }}.</span></h1>
+
+        <p class="subtitle">
+            Every step counts. Make this one matter.
+        </p>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <label>AVERAGE PACE</label>
+                <h2>{{ formatPace(profile.averagePace) }}</h2>
+                <p>min/km</p>
+            </article>
+
+            <article class="stat-card">
+                <label>PREFERRED DISTANCE</label>
+                <h2>{{ profile.preferredDistance }}</h2>
+                <p>kilometers</p>
+            </article>
+
+            <article class="stat-card">
+                <label>EXPERIENCE</label>
+                <h2 class="level">{{ profile.level }}</h2>
+                <p>Runner level</p>
+            </article>
+
+            <article class="stat-card">
+                <label>YOUR CITY</label>
+                <h2 class="city">{{ profile.city }}</h2>
+                <p>Running location</p>
+            </article>
+
+        </div>
+
+        <div class="section-label">EXPLORE RUNMATE</div>
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+                <span>01 /</span>
+                <h3>PACE MATCH</h3>
+                <p>Find runners who match your pace.</p>
+            </article>
+
+            <article class="feature-card">
+                <span>02 /</span>
+                <h3>RUN CLUBS</h3>
+                <p>Find your running community.</p>
+            </article>
+
+            <article class="feature-card">
+                <span>03 /</span>
+                <h3>EVENTS</h3>
+                <p>Discover your next running event.</p>
+            </article>
+
+            <article class="feature-card">
+                <span>04 /</span>
+                <h3>PERFORMANCE</h3>
+                <p>Track your runs and improvements.</p>
+            </article>
+
+            <article class="feature-card">
+                <span>05 /</span>
+                <h3>LEADERBOARD</h3>
+                <p>See how you rank among runners.</p>
+            </article>
+
+            <article class="feature-card">
+                <span>06 /</span>
+                <h3>CHALLENGES</h3>
+                <p>Push your limits and achieve goals.</p>
+            </article>
+
+        </div>
+
+    }
+
+</main>
