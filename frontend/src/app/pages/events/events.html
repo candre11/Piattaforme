@@ -1,0 +1,526 @@
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="clubs-page">
+
+    <div class="eyebrow">YOUR NEXT STARTING LINE</div>
+
+    <div class="page-title">
+
+        <div>
+
+            <h1>RUN <span>EVENTS.</span></h1>
+
+            <p class="subtitle">
+                Find your next run. Meet your people.
+                Make every kilometer count.
+            </p>
+
+        </div>
+
+        @if (ownedClubs().length > 0) {
+
+            <button
+                class="primary-button"
+                [disabled]="busy() || loading()"
+                (click)="showCreateForm.set(!showCreateForm())">
+
+                {{ showCreateForm() ? 'CANCEL' : '+ CREATE EVENT' }}
+
+            </button>
+
+        }
+
+    </div>
+
+    @if (errorMessage()) {
+
+        <div class="error-message" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+    }
+
+    @if (successMessage()) {
+
+        <div class="success-message" role="status">
+            {{ successMessage() }}
+        </div>
+
+    }
+
+    @if (showCreateForm()) {
+
+        <section class="create-form">
+
+            <div class="eyebrow">BRING RUNNERS TOGETHER</div>
+
+            <h2>CREATE YOUR EVENT.</h2>
+
+            <form #eventForm="ngForm"
+                  (ngSubmit)="createEvent()">
+
+                <div class="form-group">
+
+                    <label for="club">ORGANIZING CLUB</label>
+
+                    <select id="club"
+                            name="club"
+                            [(ngModel)]="selectedClubId"
+                            required>
+
+                        @for (club of ownedClubs(); track club.id) {
+
+                            <option [ngValue]="club.id">
+                                {{ club.name }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="eventName">EVENT NAME</label>
+
+                        <input id="eventName"
+                               name="eventName"
+                               [(ngModel)]="eventName"
+                               placeholder="Sunday Morning Run"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="eventDate">DATE AND TIME</label>
+
+                        <input id="eventDate"
+                               name="eventDate"
+                               type="datetime-local"
+                               [(ngModel)]="eventDate"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="meetingPoint">MEETING POINT</label>
+
+                    <input id="meetingPoint"
+                           name="meetingPoint"
+                           [(ngModel)]="meetingPoint"
+                           placeholder="Where do we meet?"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">DESCRIPTION</label>
+
+                    <textarea id="description"
+                              name="description"
+                              [(ngModel)]="eventDescription"
+                              placeholder="Tell us about the run..."
+                              rows="4"
+                              maxlength="1000">
+                    </textarea>
+
+                </div>
+
+                <div class="event-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="distance">DISTANCE (KM)</label>
+
+                        <input id="distance"
+                               name="distance"
+                               type="number"
+                               [(ngModel)]="distance"
+                               min="0.1"
+                               step="0.1"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pace">TARGET PACE</label>
+
+                        <select id="pace"
+                                name="pace"
+                                [(ngModel)]="targetPace">
+
+                            <option [ngValue]="240">4:00 min/km</option>
+                            <option [ngValue]="270">4:30 min/km</option>
+                            <option [ngValue]="300">5:00 min/km</option>
+                            <option [ngValue]="330">5:30 min/km</option>
+                            <option [ngValue]="360">6:00 min/km</option>
+                            <option [ngValue]="390">6:30 min/km</option>
+                            <option [ngValue]="420">7:00 min/km</option>
+                            <option [ngValue]="450">7:30 min/km</option>
+                            <option [ngValue]="480">8:00 min/km</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="maxParticipants">MAX RUNNERS</label>
+
+                        <input id="maxParticipants"
+                               name="maxParticipants"
+                               type="number"
+                               [(ngModel)]="maxParticipants"
+                               min="1"
+                               step="1"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button class="primary-button"
+                        type="submit"
+                        [disabled]="busy() || eventForm.invalid">
+
+                    {{ busy() ? 'PLEASE WAIT...' : 'CREATE EVENT →' }}
+
+                </button>
+
+            </form>
+
+        </section>
+
+    }
+
+    <div class="toolbar">
+
+        <div class="tabs">
+
+            <button
+                [class.active]="filter() === 'upcoming'"
+                (click)="changeFilter('upcoming')">
+                UPCOMING
+            </button>
+
+            <button
+                [class.active]="filter() === 'all'"
+                (click)="changeFilter('all')">
+                ALL EVENTS
+            </button>
+
+            <button
+                [class.active]="filter() === 'mine'"
+                (click)="changeFilter('mine')">
+
+                MY EVENTS ({{ participations().length }})
+
+            </button>
+
+        </div>
+
+        @if (filter() !== 'mine') {
+
+            <form class="search-form" (ngSubmit)="search()">
+
+                <input name="searchCity"
+                       [(ngModel)]="searchCity"
+                       placeholder="Search by city">
+
+                <button class="outline-button"
+                        type="submit"
+                        [disabled]="loading() || busy()">
+                    SEARCH
+                </button>
+
+            </form>
+
+        }
+
+    </div>
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Loading running events...
+        </p>
+
+    } @else {
+
+        <p class="result-count">
+            {{ visibleEvents().length }} RUNNING EVENTS
+        </p>
+
+        <div class="clubs-grid">
+
+            @for (event of visibleEvents(); track event.id) {
+
+                <article class="club-card">
+
+                    <div class="card-top">
+
+                        <div class="event-calendar">
+
+                            <strong>
+                                {{ event.eventDate | date:'dd' }}
+                            </strong>
+
+                            <span>
+                                {{ event.eventDate | date:'MMM' }}
+                            </span>
+
+                        </div>
+
+                        @if (!isUpcoming(event)) {
+
+                            <span class="past-badge">PAST EVENT</span>
+
+                        } @else if (isJoined(event.id)) {
+
+                            <span class="member-badge">JOINED</span>
+
+                        } @else if (getAvailable(event.id) === 0) {
+
+                            <span class="past-badge">SOLD OUT</span>
+
+                        }
+
+                    </div>
+
+                    <h2>{{ event.name }}</h2>
+
+                    <p class="location">
+                        {{ event.club.name }} · {{ event.club.city }}
+                    </p>
+
+                    <p class="description">
+                        {{ event.description || 'Join us for a run!' }}
+                    </p>
+
+                    <div class="event-details">
+
+                        <div>
+
+                            <label>DATE & TIME</label>
+
+                            <strong>
+                                {{ event.eventDate | date:'dd/MM/yyyy HH:mm' }}
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <label>MEETING POINT</label>
+
+                            <strong>
+                                {{ event.meetingPoint }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="event-stats">
+
+                        <div>
+
+                            <label>DISTANCE</label>
+
+                            <strong>{{ event.distance }} km</strong>
+
+                        </div>
+
+                        <div>
+
+                            <label>PACE</label>
+
+                            <strong>
+                                {{ formatPace(event.targetPace) }}
+                            </strong>
+
+                            <small>min/km</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="availability">
+
+                        <div class="availability-header">
+
+                            <span>AVAILABLE PLACES</span>
+
+                            <strong>
+                                {{ getAvailable(event.id) ?? '—' }}
+                                / {{ event.maxParticipants }}
+                            </strong>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill"
+                                 [style.width.%]="
+                                    event.maxParticipants > 0
+                                        ? ((getAvailable(event.id) ?? 0)
+                                            / event.maxParticipants) * 100
+                                        : 0
+                                 ">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        @if (isUpcoming(event)) {
+
+                            @if (isJoined(event.id)) {
+
+                                <button
+                                    class="outline-button"
+                                    [disabled]="busy()"
+                                    (click)="leaveEvent(event)">
+                                    LEAVE EVENT
+                                </button>
+
+                            } @else {
+
+                                <button
+                                    class="primary-button"
+                                    [disabled]="
+                                        busy() ||
+                                        getAvailable(event.id) === undefined ||
+                                        getAvailable(event.id) === 0
+                                    "
+                                    (click)="joinEvent(event)">
+                                    JOIN EVENT
+                                </button>
+
+                            }
+
+                        }
+
+                        <button class="outline-button"
+                                (click)="viewParticipants(event)">
+                            PARTICIPANTS
+                        </button>
+
+                    </div>
+
+                </article>
+
+            } @empty {
+
+                <div class="empty-state">
+
+                    <h2>NO EVENTS FOUND.</h2>
+
+                    <p>
+                        Discover other cities or join
+                        an upcoming running event.
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+    @if (selectedEvent(); as event) {
+
+        <section class="members-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="eyebrow">WHO'S RUNNING?</div>
+
+                    <h2>{{ event.name }}</h2>
+
+                </div>
+
+                <button class="outline-button"
+                        (click)="selectedEvent.set(null)">
+                    CLOSE ×
+                </button>
+
+            </div>
+
+            @if (participantsLoading()) {
+
+                <p>Loading participants...</p>
+
+            } @else if (participantsError()) {
+
+                <p class="error-message">
+                    {{ participantsError() }}
+                </p>
+
+            } @else {
+
+                <p class="result-count">
+                    {{ participants().length }} PARTICIPANTS
+                </p>
+
+                @for (participation of participants();
+                      track participation.id) {
+
+                    <div class="member-row">
+
+                        <div>
+
+                            <strong>
+                                {{ participation.runner.name }}
+                            </strong>
+
+                            <p>{{ participation.runner.city }}</p>
+
+                        </div>
+
+                        @if (participation.runner.id === runnerId) {
+
+                            <span class="member-badge">YOU</span>
+
+                        }
+
+                    </div>
+
+                } @empty {
+
+                    <p>No participants yet. Be the first!</p>
+
+                }
+
+            }
+
+        </section>
+
+    }
+
+</main>
