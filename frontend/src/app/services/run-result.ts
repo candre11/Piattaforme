@@ -16,6 +16,16 @@ export interface CreateResultRequest {
     durationSeconds: number;
 }
 
+export interface RankingEntry {
+    runnerId: number;
+    name: string;
+    totalDistance: number;
+    totalRuns: number;
+    averagePace: number;
+}
+
+export type RankingType = 'distance' | 'activity' | 'pace';
+
 @Injectable({
     providedIn: 'root'
 })
@@ -39,4 +49,10 @@ export class RunResult {
             request
         );
     }
+
+    getRanking(type: RankingType): Observable<RankingEntry[]> {
+    return this.http.get<RankingEntry[]>(
+        `${this.apiUrl}/ranking/${type}`
+    );
+}
 }

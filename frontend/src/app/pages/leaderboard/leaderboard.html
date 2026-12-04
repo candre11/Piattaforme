@@ -1,1 +1,261 @@
-<p>leaderboard works!</p>
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="clubs-page">
+
+    <div class="eyebrow">PUSH YOUR LIMITS</div>
+
+    <div class="page-title">
+
+        <div>
+
+            <h1>LEADER<span>BOARD.</span></h1>
+
+            <p class="subtitle">
+                Every kilometer counts.
+                See where you stand.
+            </p>
+
+        </div>
+
+        <button class="outline-button"
+                [disabled]="loading()"
+                (click)="loadRanking()">
+
+            REFRESH ↻
+
+        </button>
+
+    </div>
+
+    <div class="toolbar">
+
+        <div class="tabs">
+
+            <button
+                [class.active]="selectedType() === 'distance'"
+                [disabled]="loading()"
+                (click)="changeRanking('distance')">
+
+                DISTANCE
+
+            </button>
+
+            <button
+                [class.active]="selectedType() === 'activity'"
+                [disabled]="loading()"
+                (click)="changeRanking('activity')">
+
+                ACTIVITY
+
+            </button>
+
+            <button
+                [class.active]="selectedType() === 'pace'"
+                [disabled]="loading()"
+                (click)="changeRanking('pace')">
+
+                PACE
+
+            </button>
+
+        </div>
+
+    </div>
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Loading leaderboard...
+        </p>
+
+    } @else if (errorMessage()) {
+
+        <p class="error-message" role="alert">
+            {{ errorMessage() }}
+        </p>
+
+    } @else if (ranking().length === 0) {
+
+        <div class="empty-state">
+
+            <h2>THE RACE HAS JUST BEGUN.</h2>
+
+            <p>
+                Record your first run
+                and join the leaderboard.
+            </p>
+
+        </div>
+
+    } @else {
+
+        <section class="podium-section">
+
+            <div class="eyebrow">TOP RUNNERS</div>
+
+            <div class="podium">
+
+                @for (entry of podium();
+                      track entry.runner.runnerId) {
+
+                    <article
+                        class="podium-entry"
+                        [class.first]="entry.position === 1"
+                        [class.second]="entry.position === 2"
+                        [class.third]="entry.position === 3">
+
+                        <div class="podium-avatar">
+
+                            {{ getInitials(entry.runner.name) }}
+
+                        </div>
+
+                        <h3>{{ entry.runner.name }}</h3>
+
+                        @if (entry.runner.runnerId === runnerId()) {
+
+                            <span class="you-label">YOU</span>
+
+                        }
+
+                        <strong class="podium-value">
+
+                            {{ formatValue(entry.runner) }}
+
+                        </strong>
+
+                        <div class="podium-block">
+
+                            {{ entry.position }}
+
+                        </div>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </section>
+
+        <div class="personal-position">
+
+            <div>
+
+                <span>YOUR POSITION</span>
+
+                @if (myPosition() !== null) {
+
+                    <h2>#{{ myPosition() }}</h2>
+
+                } @else {
+
+                    <h2>UNRANKED</h2>
+
+                }
+
+            </div>
+
+            <p>
+
+                @if (myPosition() !== null) {
+
+                    Keep running. Keep climbing.
+
+                } @else {
+
+                    Record a run to enter the ranking.
+
+                }
+
+            </p>
+
+        </div>
+
+        <section class="ranking-section">
+
+            <div class="eyebrow">THE RUNMATE COMMUNITY</div>
+
+            <h2>OVERALL RANKING.</h2>
+
+            <p class="result-count">
+                {{ ranking().length }} RANKED RUNNERS
+            </p>
+
+            <div class="ranking-header">
+
+                <span>POSITION</span>
+                <span>RUNNER</span>
+                <span>{{ getRankingLabel() }}</span>
+
+            </div>
+
+            <div class="ranking-list">
+
+                @for (runner of ranking();
+                      track runner.runnerId;
+                      let i = $index) {
+
+                    <article
+                        class="ranking-row"
+                        [class.current-runner]="
+                            runner.runnerId === runnerId()
+                        ">
+
+                        <div class="rank-number">
+
+                            {{ (i + 1).toString().padStart(2, '0') }}
+
+                        </div>
+
+                        <div class="runner-cell">
+
+                            <div class="runner-avatar">
+
+                                {{ getInitials(runner.name) }}
+
+                            </div>
+
+                            <div>
+
+                                <h3>{{ runner.name }}</h3>
+
+                                @if (runner.runnerId === runnerId()) {
+
+                                    <span class="you-label">
+                                        YOU
+                                    </span>
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                        <div class="ranking-value">
+
+                            {{ formatValue(runner) }}
+
+                        </div>
+
+                    </article>
+
+                }
+
+            </div>
+
+        </section>
+
+    }
+
+</main>

@@ -8,6 +8,7 @@ import { PaceMatch } from './pages/pace-match/pace-match';
 import { RunClubs } from './pages/run-clubs/run-clubs';
 import { Events } from './pages/events/events';
 import { Performance } from './pages/performance/performance';
+import { Leaderboard } from './pages/leaderboard/leaderboard';
 
 import { authGuard } from './guards/auth.guard';
 
@@ -47,6 +48,11 @@ export const routes: Routes = [
     {
     path: 'performance',
     component: Performance,
+    canActivate: [authGuard]
+    },
+    {
+    path: 'leaderboard',
+    component: Leaderboard,
     canActivate: [authGuard]
     },
     {

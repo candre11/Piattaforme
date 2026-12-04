@@ -1,0 +1,435 @@
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+}
+
+.logo span,
+h1 span {
+    color: var(--primary);
+}
+
+.back-button,
+.outline-button {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.back-button:hover,
+.outline-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.clubs-page {
+    padding: 60px 6%;
+    min-height: 90vh;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 95px);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.toolbar {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tabs button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 15px 25px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: var(--primary);
+    color: black;
+    border-color: var(--primary);
+}
+
+.podium-section {
+    margin: 50px 0;
+    background: radial-gradient(
+        ellipse at 50% 80%,
+        #202b08,
+        #0a0a0a 70%
+    );
+    border: 1px solid var(--border);
+    padding: 35px;
+}
+
+.podium-section > .eyebrow {
+    text-align: center;
+}
+
+.podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 15px;
+    max-width: 700px;
+    margin: 35px auto 0;
+}
+
+.podium-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    min-width: 0;
+}
+
+.podium-entry.second {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.podium-entry.first {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.podium-entry.third {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.podium-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: #292929;
+    font-weight: 900;
+    font-size: 24px;
+}
+
+.first .podium-avatar {
+    background: var(--primary);
+    color: black;
+    width: 85px;
+    height: 85px;
+    font-size: 30px;
+}
+
+.podium-entry h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.podium-value {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.podium-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-size: 55px;
+    font-weight: 900;
+    background: #202020;
+    border: 1px solid #333;
+}
+
+.first .podium-block {
+    height: 160px;
+    background: var(--primary);
+    color: black;
+    border-color: var(--primary);
+}
+
+.second .podium-block {
+    height: 115px;
+}
+
+.third .podium-block {
+    height: 85px;
+}
+
+.you-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.personal-position {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+    background: #182408;
+    border: 1px solid #455b16;
+}
+
+.personal-position span {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.personal-position h2 {
+    color: var(--primary);
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+.personal-position p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.ranking-section {
+    margin-top: 65px;
+}
+
+.ranking-section > h2 {
+    font-size: clamp(30px, 5vw, 50px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.result-count {
+    color: var(--text-secondary);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 25px 0;
+}
+
+.ranking-header,
+.ranking-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 160px;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.ranking-header {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.ranking-header span:last-child {
+    text-align: right;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ranking-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.ranking-row.current-runner {
+    border-color: var(--primary);
+}
+
+.rank-number {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-secondary);
+}
+
+.current-runner .rank-number {
+    color: var(--primary);
+}
+
+.runner-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.runner-avatar {
+    width: 45px;
+    height: 45px;
+    background: #292929;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.runner-cell h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.runner-cell .you-label {
+    display: block;
+    margin-top: 6px;
+}
+
+.ranking-value {
+    text-align: right;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.status-message {
+    color: var(--text-secondary);
+    margin: 35px 0;
+}
+
+.error-message {
+    color: #ff7777;
+    background: #301515;
+    border: 1px solid #633333;
+    padding: 15px;
+    margin: 25px 0;
+}
+
+.empty-state {
+    padding: 45px;
+    border: 1px solid var(--border);
+    text-align: center;
+    margin-top: 35px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .back-button {
+        padding: 10px;
+    }
+
+    .tabs button {
+        flex: 1;
+        padding: 12px;
+    }
+
+    .podium-section {
+        padding: 20px 10px;
+    }
+
+    .podium {
+        gap: 8px;
+    }
+
+    .podium-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .first .podium-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .podium-entry h3 {
+        font-size: 13px;
+    }
+
+    .podium-value {
+        font-size: 13px;
+    }
+
+    .ranking-header,
+    .ranking-row {
+        grid-template-columns: 32px minmax(0, 1fr) 85px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .ranking-header {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .runner-avatar {
+        display: none;
+    }
+
+    .runner-cell h3 {
+        font-size: 14px;
+    }
+
+    .ranking-value {
+        font-size: 15px;
+    }
+
+    .rank-number {
+        font-size: 20px;
+    }
+}
