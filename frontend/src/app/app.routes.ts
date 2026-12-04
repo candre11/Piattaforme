@@ -7,7 +7,7 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { PaceMatch } from './pages/pace-match/pace-match';
 import { RunClubs } from './pages/run-clubs/run-clubs';
 import { Events } from './pages/events/events';
-
+import { Performance } from './pages/performance/performance';
 
 import { authGuard } from './guards/auth.guard';
 
@@ -42,6 +42,11 @@ export const routes: Routes = [
     {
     path: 'events',
     component: Events,
+    canActivate: [authGuard]
+    },
+    {
+    path: 'performance',
+    component: Performance,
     canActivate: [authGuard]
     },
     {

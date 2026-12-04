@@ -1,0 +1,313 @@
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="clubs-page">
+
+    <div class="eyebrow">EVERY KILOMETER COUNTS</div>
+
+    <div class="page-title">
+
+        <div>
+
+            <h1>YOUR <span>PERFORMANCE.</span></h1>
+
+            <p class="subtitle">
+                Track your runs. Measure your progress.
+                Become a better runner.
+            </p>
+
+        </div>
+
+        <button
+            class="primary-button"
+            [disabled]="loading() || busy() || !runnerId"
+            (click)="showForm.set(!showForm())">
+
+            {{ showForm() ? 'CANCEL' : '+ LOG A RUN' }}
+
+        </button>
+
+    </div>
+
+    @if (errorMessage()) {
+
+        <div class="error-message" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+    }
+
+    @if (successMessage()) {
+
+        <div class="success-message" role="status">
+            {{ successMessage() }}
+        </div>
+
+    }
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Loading your performance...
+        </p>
+
+    } @else {
+
+        <div class="performance-grid">
+
+            <article class="performance-card">
+
+                <label>TOTAL DISTANCE</label>
+
+                <h2>{{ totalDistance().toFixed(1) }}</h2>
+
+                <p>Kilometers</p>
+
+            </article>
+
+            <article class="performance-card">
+
+                <label>TOTAL RUNS</label>
+
+                <h2>{{ totalRuns() }}</h2>
+
+                <p>Completed activities</p>
+
+            </article>
+
+            <article class="performance-card">
+
+                <label>AVERAGE PACE</label>
+
+                <h2>{{ formatPace(overallPace()) }}</h2>
+
+                <p>min/km</p>
+
+            </article>
+
+            <article class="performance-card">
+
+                <label>TOTAL TIME</label>
+
+                <h2 class="time-value">
+                    {{ formatDuration(totalDuration()) }}
+                </h2>
+
+                <p>Time spent running</p>
+
+            </article>
+
+        </div>
+
+        @if (showForm()) {
+
+            <section class="create-form">
+
+                <div class="eyebrow">
+                    MAKE IT COUNT
+                </div>
+
+                <h2>LOG YOUR RUN.</h2>
+
+                <form #runForm="ngForm"
+                      (ngSubmit)="addResult()">
+
+                    <div class="form-group">
+
+                        <label for="distance">
+                            DISTANCE (KM)
+                        </label>
+
+                        <input
+                            id="distance"
+                            name="distance"
+                            type="number"
+                            [(ngModel)]="distance"
+                            min="0.1"
+                            step="0.1"
+                            required>
+
+                    </div>
+
+                    <div class="duration-grid">
+
+                        <div class="form-group">
+
+                            <label for="hours">HOURS</label>
+
+                            <input
+                                id="hours"
+                                name="hours"
+                                type="number"
+                                [(ngModel)]="hours"
+                                min="0"
+                                step="1"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="minutes">MINUTES</label>
+
+                            <input
+                                id="minutes"
+                                name="minutes"
+                                type="number"
+                                [(ngModel)]="minutes"
+                                min="0"
+                                max="59"
+                                step="1"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="seconds">SECONDS</label>
+
+                            <input
+                                id="seconds"
+                                name="seconds"
+                                type="number"
+                                [(ngModel)]="seconds"
+                                min="0"
+                                max="59"
+                                step="1"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pace-preview">
+
+                        <span>ESTIMATED AVERAGE PACE</span>
+
+                        <strong>
+                            {{ formatPace(getPreviewPace()) }}
+                            min/km
+                        </strong>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        [disabled]="runForm.invalid || busy() || getDurationSeconds() <= 0 || distance <= 0">
+
+                        {{ busy() ? 'SAVING...' : 'SAVE RUN →' }}
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        }
+
+        <section class="history-section">
+
+            <div class="eyebrow">
+                YOUR RUNNING JOURNEY
+            </div>
+
+            <h2>RUN HISTORY.</h2>
+
+            <p class="result-count">
+                {{ results().length }} COMPLETED RUNS
+            </p>
+
+            <div class="history-list">
+
+                @for (result of results(); track result.id) {
+
+                    <article class="run-row">
+
+                        <div class="run-date">
+
+                            <strong>
+                                {{ result.completedAt | date:'dd' }}
+                            </strong>
+
+                            <span>
+                                {{ result.completedAt | date:'MMM' }}
+                            </span>
+
+                        </div>
+
+                        <div class="run-stat">
+
+                            <label>DISTANCE</label>
+
+                            <strong>
+                                {{ result.distance }} km
+                            </strong>
+
+                        </div>
+
+                        <div class="run-stat">
+
+                            <label>DURATION</label>
+
+                            <strong>
+                                {{ formatDuration(result.durationSeconds) }}
+                            </strong>
+
+                        </div>
+
+                        <div class="run-stat">
+
+                            <label>AVERAGE PACE</label>
+
+                            <strong>
+                                {{ formatPace(result.durationSeconds / result.distance) }}
+                            </strong>
+
+                            <small>min/km</small>
+
+                        </div>
+
+                        <div class="run-stat">
+
+                            <label>COMPLETED</label>
+
+                            <strong>
+                                {{ result.completedAt | date:'dd/MM/yyyy' }}
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                } @empty {
+
+                    <div class="empty-state">
+
+                        <h2>YOUR FIRST RUN AWAITS.</h2>
+
+                        <p>
+                            Record your first activity
+                            and start tracking your progress.
+                        </p>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </section>
+
+    }
+
+</main>
