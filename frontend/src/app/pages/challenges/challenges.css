@@ -1,0 +1,523 @@
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+}
+
+.logo span,
+h1 span {
+    color: var(--primary);
+}
+
+.back-button,
+.outline-button {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.back-button:hover,
+.outline-button:hover:not(:disabled) {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.challenges-page {
+    padding: 60px 6%;
+    min-height: 90vh;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 95px);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: black;
+    padding: 15px 20px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: white;
+    border-color: white;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-top: 45px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tabs button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: black;
+}
+
+.result-count {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 25px 0;
+}
+
+.challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.challenge-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    transition: 0.2s;
+    min-width: 0;
+}
+
+.challenge-card:hover {
+    border-color: var(--primary);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.challenge-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: black;
+    font-weight: 900;
+    font-size: 24px;
+    font-style: italic;
+}
+
+.status-badge {
+    border: 1px solid #555;
+    color: var(--text-secondary);
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.active-badge {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.challenge-card h2 {
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+.club-name {
+    color: var(--primary);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 20px 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.challenge-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.challenge-dates label,
+.target label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.challenge-dates strong {
+    font-size: 13px;
+}
+
+.target {
+    margin: 25px 0;
+}
+
+.target h3 {
+    color: var(--primary);
+    font-size: 48px;
+    font-weight: 900;
+}
+
+.target small {
+    color: var(--text-secondary);
+    font-size: 18px;
+}
+
+.progress-section {
+    background: #101909;
+    border: 1px solid #394819;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.progress-section.completed {
+    border-color: var(--primary);
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.progress-header span {
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.progress-header strong {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.progress-section h3 {
+    color: white;
+    font-size: 32px;
+    margin-top: 20px;
+}
+
+.progress-section h3 small {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.progress-track {
+    background: #333;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    max-width: 100%;
+    transition: width 0.4s;
+}
+
+.remaining {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.completed-message {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.join-button {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.leaderboard-button {
+    width: 100%;
+    margin-top: auto;
+}
+
+.create-form,
+.leaderboard-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 35px;
+    margin: 30px 0;
+}
+
+.create-form h2,
+.leaderboard-panel h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    color: white;
+    font: inherit;
+    padding: 14px;
+    outline: none;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ranking-row {
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) 1fr 100px;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: #0a0a0a;
+    margin-bottom: 10px;
+}
+
+.ranking-row.current-runner {
+    border-color: var(--primary);
+}
+
+.rank-number {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-secondary);
+}
+
+.ranking-name h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.you-label {
+    display: block;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.ranking-progress span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.ranking-value {
+    text-align: right;
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.error-message,
+.success-message {
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #ff7777;
+    border: 1px solid #633333;
+    background: #301515;
+}
+
+.success-message {
+    color: var(--primary);
+    border: 1px solid #455b16;
+    background: #182408;
+}
+
+.status-message {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 45px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+
+    .challenges-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .challenges-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .back-button {
+        padding: 10px;
+    }
+
+    .create-form,
+    .leaderboard-panel {
+        padding: 20px;
+    }
+
+    .ranking-row {
+        grid-template-columns: 30px minmax(0, 1fr) 70px;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .ranking-progress {
+        grid-column: 2 / -1;
+        grid-row: 2;
+    }
+
+    .ranking-value {
+        font-size: 14px;
+    }
+
+    .rank-number {
+        font-size: 20px;
+    }
+
+    .ranking-name h3 {
+        font-size: 14px;
+    }
+
+    .challenge-card {
+        padding: 22px;
+    }
+}

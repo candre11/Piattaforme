@@ -9,6 +9,7 @@ import { RunClubs } from './pages/run-clubs/run-clubs';
 import { Events } from './pages/events/events';
 import { Performance } from './pages/performance/performance';
 import { Leaderboard } from './pages/leaderboard/leaderboard';
+import { Challenges } from './pages/challenges/challenges';
 
 import { authGuard } from './guards/auth.guard';
 
@@ -54,6 +55,11 @@ export const routes: Routes = [
     path: 'leaderboard',
     component: Leaderboard,
     canActivate: [authGuard]
+    },
+    {
+        path: 'challenges',
+        component: Challenges,
+        canActivate: [authGuard]
     },
     {
         path: '**',

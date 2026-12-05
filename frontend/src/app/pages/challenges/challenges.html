@@ -1,0 +1,547 @@
+<header class="page-header">
+
+    <a class="logo" routerLink="/dashboard">
+        RUN<span>MATE.</span>
+    </a>
+
+    <a class="back-button" routerLink="/dashboard">
+        ← DASHBOARD
+    </a>
+
+</header>
+
+<main class="challenges-page">
+
+    <div class="eyebrow">BEYOND YOUR LIMITS</div>
+
+    <div class="page-title">
+
+        <div>
+
+            <h1>RUN <span>CHALLENGES.</span></h1>
+
+            <p class="subtitle">
+                Set your goals. Challenge yourself.
+                Make every kilometer count.
+            </p>
+
+        </div>
+
+        @if (ownedClubs().length > 0) {
+
+            <button
+                class="primary-button"
+                [disabled]="loading() || busy()"
+                (click)="showCreateForm.set(!showCreateForm())">
+
+                {{ showCreateForm() ? 'CANCEL' : '+ CREATE CHALLENGE' }}
+
+            </button>
+
+        }
+
+    </div>
+
+    @if (errorMessage()) {
+
+        <div class="error-message" role="alert">
+            {{ errorMessage() }}
+        </div>
+
+    }
+
+    @if (successMessage()) {
+
+        <div class="success-message" role="status">
+            {{ successMessage() }}
+        </div>
+
+    }
+
+    @if (progressError()) {
+
+        <div class="error-message">
+            {{ progressError() }}
+        </div>
+
+    }
+
+    @if (showCreateForm()) {
+
+        <section class="create-form">
+
+            <div class="eyebrow">SET A NEW GOAL</div>
+
+            <h2>CREATE YOUR CHALLENGE.</h2>
+
+            <form #challengeForm="ngForm"
+                  (ngSubmit)="createChallenge()">
+
+                <div class="form-group">
+
+                    <label for="club">ORGANIZING CLUB</label>
+
+                    <select
+                        id="club"
+                        name="club"
+                        [(ngModel)]="selectedClubId"
+                        required>
+
+                        @for (club of ownedClubs(); track club.id) {
+
+                            <option [ngValue]="club.id">
+                                {{ club.name }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="challengeName">
+                        CHALLENGE NAME
+                    </label>
+
+                    <input
+                        id="challengeName"
+                        name="challengeName"
+                        [(ngModel)]="challengeName"
+                        placeholder="December 50 KM Challenge"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">
+                        DESCRIPTION
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        [(ngModel)]="challengeDescription"
+                        placeholder="Describe your challenge..."
+                        maxlength="1000"
+                        rows="4">
+                    </textarea>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="startDate">START DATE</label>
+
+                        <input
+                            id="startDate"
+                            name="startDate"
+                            type="datetime-local"
+                            [(ngModel)]="startDate"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="endDate">END DATE</label>
+
+                        <input
+                            id="endDate"
+                            name="endDate"
+                            type="datetime-local"
+                            [(ngModel)]="endDate"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="distance">
+                        TARGET DISTANCE (KM)
+                    </label>
+
+                    <input
+                        id="distance"
+                        name="distance"
+                        type="number"
+                        min="0.1"
+                        step="0.1"
+                        [(ngModel)]="targetDistance"
+                        required>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    type="submit"
+                    [disabled]="challengeForm.invalid || busy()">
+
+                    {{ busy() ? 'CREATING...' : 'CREATE CHALLENGE →' }}
+
+                </button>
+
+            </form>
+
+        </section>
+
+    }
+
+    <div class="toolbar">
+
+        <div class="tabs">
+
+            <button
+                [class.active]="filter() === 'active'"
+                (click)="filter.set('active'); selectedChallenge.set(null)">
+                ACTIVE
+            </button>
+
+            <button
+                [class.active]="filter() === 'all'"
+                (click)="filter.set('all'); selectedChallenge.set(null)">
+                ALL CHALLENGES
+            </button>
+
+            <button
+                [class.active]="filter() === 'mine'"
+                (click)="filter.set('mine'); selectedChallenge.set(null)">
+
+                MY CHALLENGES ({{ participations().length }})
+
+            </button>
+
+        </div>
+
+        <button
+            class="outline-button"
+            [disabled]="loading() || busy()"
+            (click)="loadData()">
+
+            REFRESH ↻
+
+        </button>
+
+    </div>
+
+    @if (loading()) {
+
+        <p class="status-message">
+            Loading challenges...
+        </p>
+
+    } @else {
+
+        <p class="result-count">
+            {{ visibleChallenges().length }} CHALLENGES
+        </p>
+
+        <div class="challenges-grid">
+
+            @for (challenge of visibleChallenges();
+                  track challenge.id) {
+
+                <article class="challenge-card">
+
+                    <div class="card-top">
+
+                        <div class="challenge-icon">GO</div>
+
+                        <span
+                            class="status-badge"
+                            [class.active-badge]="isActive(challenge)">
+
+                            {{ getStatus(challenge) }}
+
+                        </span>
+
+                    </div>
+
+                    <h2>{{ challenge.name }}</h2>
+
+                    <p class="club-name">
+                        {{ challenge.club.name }}
+                    </p>
+
+                    <p class="description">
+
+                        {{ challenge.description || 'Push your limits.' }}
+
+                    </p>
+
+                    <div class="challenge-dates">
+
+                        <div>
+
+                            <label>STARTS</label>
+
+                            <strong>
+                                {{ challenge.startDate | date:'dd/MM/yyyy HH:mm' }}
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <label>ENDS</label>
+
+                            <strong>
+                                {{ challenge.endDate | date:'dd/MM/yyyy HH:mm' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="target">
+
+                        <label>TARGET DISTANCE</label>
+
+                        <h3>
+                            {{ challenge.targetDistance }}
+                            <small>km</small>
+                        </h3>
+
+                    </div>
+
+                    @if (isJoined(challenge.id)) {
+
+                        @if (getProgress(challenge.id); as result) {
+
+                            <div
+                                class="progress-section"
+                                [class.completed]="result.completed">
+
+                                <div class="progress-header">
+
+                                    <span>YOUR PROGRESS</span>
+
+                                    <strong>
+                                        {{ result.percentage.toFixed(1) }}%
+                                    </strong>
+
+                                </div>
+
+                                <h3>
+
+                                    {{ result.completedDistance.toFixed(1) }}
+
+                                    <small>
+                                        / {{ result.targetDistance }} km
+                                    </small>
+
+                                </h3>
+
+                                <div class="progress-track">
+
+                                    <div
+                                        class="progress-fill"
+                                        [style.width.%]="result.percentage">
+                                    </div>
+
+                                </div>
+
+                                @if (result.completed) {
+
+                                    <div class="completed-message">
+
+                                        ✓ CHALLENGE COMPLETED!
+
+                                    </div>
+
+                                } @else {
+
+                                    <p class="remaining">
+
+                                        {{ result.remainingDistance.toFixed(1) }}
+                                        km left to reach your goal.
+
+                                    </p>
+
+                                }
+
+                            </div>
+
+                        } @else {
+
+                            <p class="status-message">
+                                Progress unavailable or loading...
+                            </p>
+
+                        }
+
+                    } @else if (isActive(challenge)) {
+
+                        <button
+                            class="primary-button join-button"
+                            [disabled]="busy()"
+                            (click)="joinChallenge(challenge)">
+
+                            JOIN CHALLENGE →
+
+                        </button>
+
+                    } @else {
+
+                        <p class="status-message">
+                            Registration is not available.
+                        </p>
+
+                    }
+
+                    <button
+                        class="outline-button leaderboard-button"
+                        (click)="viewLeaderboard(challenge)">
+
+                        VIEW LEADERBOARD →
+
+                    </button>
+
+                </article>
+
+            } @empty {
+
+                <div class="empty-state">
+
+                    <h2>YOUR NEXT GOAL AWAITS.</h2>
+
+                    <p>
+                        Discover a new challenge
+                        and start pushing your limits.
+                    </p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+    @if (selectedChallenge(); as challenge) {
+
+        <section class="leaderboard-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        CHALLENGE LEADERBOARD
+                    </div>
+
+                    <h2>{{ challenge.name }}</h2>
+
+                </div>
+
+                <button
+                    class="outline-button"
+                    (click)="selectedChallenge.set(null)">
+
+                    CLOSE ×
+
+                </button>
+
+            </div>
+
+            @if (leaderboardLoading()) {
+
+                <p class="status-message">
+                    Loading leaderboard...
+                </p>
+
+            } @else if (leaderboardError()) {
+
+                <p class="error-message">
+                    {{ leaderboardError() }}
+                </p>
+
+            } @else {
+
+                <p class="result-count">
+
+                    {{ leaderboard().length }} PARTICIPANTS
+
+                </p>
+
+                @for (entry of leaderboard();
+                      track entry.runnerId;
+                      let i = $index) {
+
+                    <article
+                        class="ranking-row"
+                        [class.current-runner]="entry.runnerId === runnerId">
+
+                        <div class="rank-number">
+
+                            {{ (i + 1).toString().padStart(2, '0') }}
+
+                        </div>
+
+                        <div class="ranking-name">
+
+                            <h3>{{ entry.runnerName }}</h3>
+
+                            @if (entry.runnerId === runnerId) {
+
+                                <span class="you-label">YOU</span>
+
+                            }
+
+                            @if (entry.completed) {
+
+                                <span class="you-label">
+                                    ✓ COMPLETED
+                                </span>
+
+                            }
+
+                        </div>
+
+                        <div class="ranking-progress">
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-fill"
+                                    [style.width.%]="entry.percentage">
+                                </div>
+
+                            </div>
+
+                            <span>
+                                {{ entry.percentage.toFixed(1) }}%
+                            </span>
+
+                        </div>
+
+                        <strong class="ranking-value">
+
+                            {{ entry.completedDistance.toFixed(1) }} km
+
+                        </strong>
+
+                    </article>
+
+                } @empty {
+
+                    <p class="status-message">
+                        No participants yet.
+                    </p>
+
+                }
+
+            }
+
+        </section>
+
+    }
+
+</main>
