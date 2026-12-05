@@ -1,21 +1,70 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import {
+    provideHttpClientTesting,
+    HttpTestingController
+} from '@angular/common/http/testing';
+
 import { Leaderboard } from './leaderboard';
 
 describe('Leaderboard', () => {
-  let component: Leaderboard;
-  let fixture: ComponentFixture<Leaderboard>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Leaderboard],
-    }).compileComponents();
+    beforeEach(async () => {
 
-    fixture = TestBed.createComponent(Leaderboard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
+        await TestBed.configureTestingModule({
+            imports: [Leaderboard],
+            providers: [
+                provideRouter([]),
+                provideHttpClient(),
+                provideHttpClientTesting()
+            ]
+        }).compileComponents();
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    });
+
+    afterEach(() => {
+        TestBed.inject(HttpTestingController).verify();
+    });
+
+    it('should create', async () => {
+
+        const fixture = TestBed.createComponent(Leaderboard);
+        const http = TestBed.inject(HttpTestingController);
+
+        fixture.detectChanges();
+
+        const profileRequests = http.match(
+            'http://localhost:8080/api/runners/me'
+        );
+
+        for (const request of profileRequests) {
+
+            expect(request.request.method).toBe('GET');
+
+            request.flush({
+                id: 3,
+                name: 'Test Runner',
+                email: 'test@example.com',
+                city: 'Cosenza',
+                averagePace: 320,
+                preferredDistance: 10,
+                level: 'INTERMEDIATE'
+            });
+        }
+
+        const listRequests = http.match({
+            method: 'GET'
+        });
+
+        for (const request of listRequests) {
+            request.flush([]);
+        }
+
+        await fixture.whenStable();
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance).toBeTruthy();
+
+    });
 });
