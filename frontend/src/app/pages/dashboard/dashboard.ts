@@ -32,8 +32,7 @@ export class Dashboard implements OnInit{
               this.loading.set(false);
 
               this.errorMessage.set(
-              'Unable to load your profile. HTTP status: '
-              + error.status
+              'Unable to load your profile. Please try again.'
     );
 }
         });

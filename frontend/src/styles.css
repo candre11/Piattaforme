@@ -36,3 +36,39 @@ button, input, select {
 button {
     cursor: pointer;
 }
+::selection {
+    background: var(--primary);
+    color: #0a0a0a;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    transition: background-color 0.2s,
+                color 0.2s,
+                border-color 0.2s;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
